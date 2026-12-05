@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- **Tally** in the Libraries list: a dependency-free Java library for running votes and elections, extracted from the Democracy plugin, with a `Ballot` glyph and the *Small projects & early work* tier.
 - **Ponderosa and streetkit are listed**: Ponderosa, the walkable 3D map of Fort Collins, under Simulations, and streetkit, the open-data town toolkit it is built on, under Libraries, each with a preview still from Ponderosa's README renders (`public/previews/<id>/`, with `PROVENANCE.json`). A `LocationCity` glyph is added for Ponderosa.
 - A theme colour for light and dark mode (`<meta name="theme-color">` in `pages/_document.tsx`), matching the top bar, so a phone's address bar takes on the site's colours.
 - The home page carries schema.org structured data (JSON-LD): an `Organization` (name, address, logo, GitHub organization) and the `WebSite` it publishes, built by `utils/structuredData.ts` from facts the site already states.
