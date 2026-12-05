@@ -1,5 +1,6 @@
 import type SvgIcon from '@mui/material/SvgIcon';
 import AcUnitIcon from '@mui/icons-material/AcUnit';
+import BallotIcon from '@mui/icons-material/Ballot';
 import BiotechIcon from '@mui/icons-material/Biotech';
 import CastleIcon from '@mui/icons-material/Castle';
 import ContentCutIcon from '@mui/icons-material/ContentCut';
@@ -43,6 +44,7 @@ import YardIcon from '@mui/icons-material/Yard';
 // with the same symbol on each.
 export const PROJECT_GLYPHS: Record<string, typeof SvgIcon> = {
     AcUnit: AcUnitIcon,
+    Ballot: BallotIcon,
     Biotech: BiotechIcon,
     Castle: CastleIcon,
     ContentCut: ContentCutIcon,

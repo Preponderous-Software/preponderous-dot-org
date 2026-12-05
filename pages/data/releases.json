@@ -59,6 +59,10 @@
         "releases": 6,
         "latestStable": null
     },
+    "tally": {
+        "releases": 0,
+        "latestStable": null
+    },
     "second-helping": {
         "releases": 1,
         "latestStable": "0.1.0"

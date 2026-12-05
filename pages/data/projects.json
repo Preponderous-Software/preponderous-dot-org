@@ -683,6 +683,17 @@
           "url": "https://github.com/Preponderous-Software/ponderosa/tree/460ea25e7094e5762e83eb598d60b1b100ba9115"
         }
       }
+    },
+    {
+      "id": "tally",
+      "title": "Tally",
+      "description": "A small Java library for running votes and elections: who may stand and vote, one vote each, withdrawals and cancellations, behind swappable ports for storage and the electoral roll. No runtime dependencies. Extracted from the Democracy plugin; counting methods are next.",
+      "githubLink": "https://github.com/Preponderous-Software/tally",
+      "technology": "Java",
+      "category": "Libraries",
+      "status": "Active",
+      "glyph": "Ballot",
+      "tier": "small"
     }
   ]
 }
