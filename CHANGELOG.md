@@ -6,23 +6,41 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [0.4.1] – 2026-12-05
+
 ### Added
 
 - **Tally** in the Libraries list: a dependency-free Java library for running votes and elections, extracted from the Democracy plugin, with a `Ballot` glyph and the *Small projects & early work* tier.
+
+## [0.4.0] – 2026-11-27
+
+### Added
+
 - **Ponderosa and streetkit are listed**: Ponderosa, the walkable 3D map of Fort Collins, under Simulations, and streetkit, the open-data town toolkit it is built on, under Libraries, each with a preview still from Ponderosa's README renders (`public/previews/<id>/`, with `PROVENANCE.json`). A `LocationCity` glyph is added for Ponderosa.
-- A theme colour for light and dark mode (`<meta name="theme-color">` in `pages/_document.tsx`), matching the top bar, so a phone's address bar takes on the site's colours.
-- The home page carries schema.org structured data (JSON-LD): an `Organization` (name, address, logo, GitHub organization) and the `WebSite` it publishes, built by `utils/structuredData.ts` from facts the site already states.
-- **Eight more projects are listed**, so every public Preponderous project is on the site: the games Casework, Coastline, Forward Two, Frozen Star and Tangle, the developer tools darkroom and Museum, and the Roam website. Each links its repository and, where it is live, the page to play or use it. Five new glyphs (`Kayaking`, `Loop`, `Museum`, `PhotoCamera`, `RocketLaunch`) are added to `utils/projectGlyphs.ts` for them, matching danielstephenson.dev's symbols for the same projects. Casework, Coastline, Frozen Star, Museum, Tangle and the Roam website also get a preview still, a screenshot of the live build under `public/previews/<id>/` with its `PROVENANCE.json`. `pages/data/releases.json` is refreshed, which also moves several existing projects' release counts up to date.
 
 ### Changed
 
 - **The Daniel Stephenson card links the live site only.** Its GitHub link pointed at a private repository, so visitors got a 404. `githubLink` is now optional in `projects.json`: a project without one shows only "Visit Site" on its card and details, and `/usage` links its website instead.
 - **Project tile colours are darker.** The teal, cyan, amber and orange tiles had white glyphs at 2.1–3.6:1 contrast; they now reach at least 4.5:1 (`#0b7285`, `#b35900`, `#c2410c`, `#087f5b`), checked by a test.
 - **The top bar fits one row at 320px.** Below 360px the wordmark is a step smaller and the bar's side padding a little narrower, so the wordmark, colour-mode switch and menu button no longer wrap onto two rows on the narrowest phones.
+- **Faster first load.** The fonts (Inter, Space Grotesk) are self-hosted under `public/fonts/` with `@font-face` in `styles/globals.css`, preloaded from `pages/_document.tsx`, and carry their SIL Open Font License text alongside. The Google Fonts stylesheet that Next inlined also pulled a 139 KiB `.woff` copy of Inter on every visit; without it a mobile Lighthouse run of `/` transfers 317 KiB instead of 456 KiB and its Largest Contentful Paint drops from about 2.8 s to 0.8 s. Visitors' browsers no longer contact Google to load the fonts, and `/legal` and `USER_GUIDE.md` say so. Files under `public/` are now cached by browsers (`next.config.js`): `/fonts/` for a year as immutable (a new font version gets a new file name), previews, icons and the favicons for a day with a week of stale-while-revalidate, since they are replaced in place. A `browserslist` in `package.json` targets current evergreen browsers (Chrome/Edge/Firefox 111, Safari 16.4), so less of the site's own code is down-levelled (about 9 KB smaller before compression). Before/after numbers: `docs/screenshots/speed/lighthouse-before-after.png`.
+
+### Fixed
+
+- Accessibility follow-ups, in both colour modes (before/after: `docs/screenshots/a11y-2/`). In the phone menu drawer, a keyboard-focused link now shows a ring in the drawer's text colour, drawn inside the row (the site's primary ring was blue on the blue light-mode panel, and in dark mode the panel's edge clipped it to two lines), and the current page is bold and underlined as in the top bar, where before only a tint marked it, invisible on the light-mode panel. The footer's danielstephenson.dev links are underlined, since they are the same colour as the sentence around them and nothing else set them apart. The preview clip's pause button no longer carries `aria-pressed` beside a name that already changes ("Pause the clip" / "Play the clip"), which screen readers read as "Play the clip, pressed". If the browser throws when asked for the reduced-motion setting, a preview now keeps its still instead of playing the clip, as its code comment always said (`components/ProjectPreview.tsx`).
+
+## [0.3.9] – 2026-11-25
+
+### Added
+
+- A theme colour for light and dark mode (`<meta name="theme-color">` in `pages/_document.tsx`), matching the top bar, so a phone's address bar takes on the site's colours.
+- The home page carries schema.org structured data (JSON-LD): an `Organization` (name, address, logo, GitHub organization) and the `WebSite` it publishes, built by `utils/structuredData.ts` from facts the site already states.
+- **Eight more projects are listed**, so every public Preponderous project is on the site: the games Casework, Coastline, Forward Two, Frozen Star and Tangle, the developer tools darkroom and Museum, and the Roam website. Each links its repository and, where it is live, the page to play or use it. Five new glyphs (`Kayaking`, `Loop`, `Museum`, `PhotoCamera`, `RocketLaunch`) are added to `utils/projectGlyphs.ts` for them, matching danielstephenson.dev's symbols for the same projects. Casework, Coastline, Frozen Star, Museum, Tangle and the Roam website also get a preview still, a screenshot of the live build under `public/previews/<id>/` with its `PROVENANCE.json`. `pages/data/releases.json` is refreshed, which also moves several existing projects' release counts up to date.
+
+### Changed
+
 - **Project links and names are brought up to date.** GitHub links for Apex, Beyond Nations, Ophidian, Roam and Viron now use each repository's current name instead of relying on GitHub's rename redirects, and Apex and Beyond Nations are titled by their current names ("Apex", "Beyond Nations"). Apex, Beyond Nations, Ophidian and env-lib-cpp now link to their live browser builds on danielstephenson.dev's arcade. The descriptions of Beyond Nations, Roam and Viron now match their READMEs: Beyond Nations runs on the Strata engine and in the browser, Roam is about gathering, farming and building, and Viron is a REST spatial simulation service.
 - **Phone layout.** On a touch screen (a coarse pointer) buttons, icon buttons and the sort toggle are at least 44px tall, and clickable chips (the home page's filters, the `/projects` category links) are 36px with an invisible hit area reaching 44px; a mouse keeps the compact sizes (`pages/_app.tsx`). The top bar's wordmark is a step smaller below the `sm` breakpoint, so the wordmark, the colour-mode switch and the menu button fit one row on a 360px phone instead of wrapping onto two. Below `lg`, where the footer does not fit one row, its rows are centred, so the colour-mode switch no longer sits stranded under the links. A project card's technology and status chips wrap onto a second line instead of being cut off at the card edge (on `/projects`, the status chip of usd-asset-gate and usd-synth-data was hidden at 1280px).
-
-- **Faster first load.** The fonts (Inter, Space Grotesk) are self-hosted under `public/fonts/` with `@font-face` in `styles/globals.css`, preloaded from `pages/_document.tsx`, and carry their SIL Open Font License text alongside. The Google Fonts stylesheet that Next inlined also pulled a 139 KiB `.woff` copy of Inter on every visit; without it a mobile Lighthouse run of `/` transfers 317 KiB instead of 456 KiB and its Largest Contentful Paint drops from about 2.8 s to 0.8 s. Visitors' browsers no longer contact Google to load the fonts, and `/legal` and `USER_GUIDE.md` say so. Files under `public/` are now cached by browsers (`next.config.js`): `/fonts/` for a year as immutable (a new font version gets a new file name), previews, icons and the favicons for a day with a week of stale-while-revalidate, since they are replaced in place. A `browserslist` in `package.json` targets current evergreen browsers (Chrome/Edge/Firefox 111, Safari 16.4), so less of the site's own code is down-levelled (about 9 KB smaller before compression). Before/after numbers: `docs/screenshots/speed/lighthouse-before-after.png`.
 
 ### Fixed
 
@@ -32,7 +50,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - The shared 404/500 error page is marked `noindex`, so a search engine that follows a broken link no longer indexes the error under that URL.
 - Accessibility (WCAG 2.2 AA) in both colour modes. Every keyboard-focused button, icon button, chip and catalogue control now shows a 2px focus ring (the primary colour on page surfaces, the bar's text colour in the top and bottom bars); the colour-mode switch had no visible focus at all. Text on filled surfaces now reaches 4.5:1: dark-mode contained buttons (Visit Site, GitHub, Browse Projects, Back to home) switch to dark text, and the light-mode Maintenance chip likewise. The footer's copyright line and danielstephenson.dev links are no longer dimmed below 4.5:1 on the light-mode blue bar. The colour-mode switch is announced as a switch rather than a checkbox, the phone menu button says it opens (and, while open, controls) a dialog and the drawer is named "Navigation menu", with its text kept light on the dark-mode drawer, and the home page's tagline is a paragraph instead of an out-of-order `h6`.
 - The home page's heading outline starts with its `h1`. The icon grid comes first on the page, so the `h1` ("Preponderous Software") is now a visually hidden heading at the top of `<main>`, ahead of the grid's `h2`s, and the Blurb's matching title further down becomes an `h2` with the same look.
-- Accessibility follow-ups, in both colour modes (before/after: `docs/screenshots/a11y-2/`). In the phone menu drawer, a keyboard-focused link now shows a ring in the drawer's text colour, drawn inside the row (the site's primary ring was blue on the blue light-mode panel, and in dark mode the panel's edge clipped it to two lines), and the current page is bold and underlined as in the top bar, where before only a tint marked it, invisible on the light-mode panel. The footer's danielstephenson.dev links are underlined, since they are the same colour as the sentence around them and nothing else set them apart. The preview clip's pause button no longer carries `aria-pressed` beside a name that already changes ("Pause the clip" / "Play the clip"), which screen readers read as "Play the clip, pressed". If the browser throws when asked for the reduced-motion setting, a preview now keeps its still instead of playing the clip, as its code comment always said (`components/ProjectPreview.tsx`).
+
+## [0.3.8] – 2026-11-24
 
 ### Removed
 
