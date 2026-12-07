@@ -112,8 +112,8 @@
         "latestStable": null
     },
     "strata": {
-        "releases": 18,
-        "latestStable": "v0.13.0"
+        "releases": 21,
+        "latestStable": "v0.13.3"
     },
     "usd-asset-gate": {
         "releases": 0,
