@@ -8,8 +8,8 @@
         "latestStable": null
     },
     "barony": {
-        "releases": 4,
-        "latestStable": "2.0.0"
+        "releases": 5,
+        "latestStable": "2.0.1"
     },
     "beyond-nations": {
         "releases": 13,
@@ -56,8 +56,8 @@
         "latestStable": null
     },
     "second-helping": {
-        "releases": 2,
-        "latestStable": "0.2.0"
+        "releases": 3,
+        "latestStable": "0.2.1"
     },
     "cauldron": {
         "releases": 1,
@@ -92,8 +92,8 @@
         "latestStable": "0.8.1"
     },
     "playtester": {
-        "releases": 1,
-        "latestStable": "v0.2.0"
+        "releases": 2,
+        "latestStable": "v0.3.0"
     },
     "replay-player": {
         "releases": 0,
@@ -112,8 +112,8 @@
         "latestStable": null
     },
     "strata": {
-        "releases": 21,
-        "latestStable": "v0.13.3"
+        "releases": 22,
+        "latestStable": "v0.14.0"
     },
     "usd-asset-gate": {
         "releases": 0,
@@ -140,20 +140,20 @@
         "latestStable": null
     },
     "casework": {
-        "releases": 1,
-        "latestStable": "0.0.1"
+        "releases": 2,
+        "latestStable": "0.0.2"
     },
     "coastline": {
-        "releases": 2,
-        "latestStable": "0.1.1"
+        "releases": 3,
+        "latestStable": "0.1.2"
     },
     "darkroom": {
-        "releases": 8,
-        "latestStable": "v0.8.0"
+        "releases": 9,
+        "latestStable": "v0.8.1"
     },
     "forward-two": {
-        "releases": 9,
-        "latestStable": "0.5.1"
+        "releases": 10,
+        "latestStable": "0.5.2"
     },
     "frozen-star": {
         "releases": 3,
@@ -168,8 +168,8 @@
         "latestStable": null
     },
     "tangle": {
-        "releases": 3,
-        "latestStable": "v0.4.0"
+        "releases": 4,
+        "latestStable": "v0.5.0"
     },
     "ponderosa": {
         "releases": 0,
