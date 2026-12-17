@@ -172,8 +172,8 @@
         "latestStable": "v0.5.0"
     },
     "ponderosa": {
-        "releases": 0,
-        "latestStable": null
+        "releases": 2,
+        "latestStable": "0.1.1"
     },
     "streetkit": {
         "releases": 0,
