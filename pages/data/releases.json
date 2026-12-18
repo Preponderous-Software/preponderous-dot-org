@@ -56,8 +56,8 @@
         "latestStable": null
     },
     "second-helping": {
-        "releases": 3,
-        "latestStable": "0.2.1"
+        "releases": 4,
+        "latestStable": "0.3.0"
     },
     "cauldron": {
         "releases": 1,
@@ -172,8 +172,8 @@
         "latestStable": "v0.5.0"
     },
     "ponderosa": {
-        "releases": 2,
-        "latestStable": "0.1.1"
+        "releases": 6,
+        "latestStable": "0.4.0"
     },
     "streetkit": {
         "releases": 0,
