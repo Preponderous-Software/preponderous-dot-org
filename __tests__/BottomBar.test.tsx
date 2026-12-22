@@ -1,9 +1,8 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
-import { ThemeProvider, createTheme } from '@mui/material';
+import { render, screen, within } from '@testing-library/react';
 import BottomBar from '../components/BottomBar';
-import { ColorModeContext } from '../utils/ColorModeContext';
+import { FAMILY_LABEL, SITE_FAMILY } from '../utils/siteFamily';
 import { formatCopyright, LICENSE_SHORT_NAME } from '../utils/copyright';
 
 // BottomBar reads the current route from next/router to decide which footer
@@ -51,22 +50,13 @@ describe('BottomBar', () => {
         }
     });
 
-    it('carries the same-tab backlink to danielstephenson.dev and its browser-game arcade', () => {
-        const home = screen.getByRole('link', { name: 'danielstephenson.dev' });
-        expect(home).toHaveAttribute('href', 'https://danielstephenson.dev');
-        expect(home).not.toHaveAttribute('target');
-        expect(home.parentElement?.textContent).toBe(
-            'More by Daniel Stephenson → danielstephenson.dev · Play his games in your browser',
-        );
-
-        const play = screen.getByRole('link', { name: 'Play his games in your browser' });
-        expect(play).toHaveAttribute('href', 'https://danielstephenson.dev/play');
-        expect(play).not.toHaveAttribute('target');
-    });
-
-    it('underlines the danielstephenson.dev links, which share the sentence colour (WCAG 1.4.1)', () => {
-        for (const name of ['danielstephenson.dev', 'Play his games in your browser']) {
-            expect(screen.getByRole('link', { name })).toHaveClass('MuiLink-underlineAlways');
+    it('links the rest of the site family in the same tab and marks this site', () => {
+        const family = screen.getByRole('navigation', {name: FAMILY_LABEL});
+        expect(within(family).getByText('Preponderous Software').closest('a')).toBeNull();
+        const links = within(family).getAllByRole('link');
+        expect(links).toHaveLength(SITE_FAMILY.length - 1);
+        for (const link of links) {
+            expect(link.getAttribute('target')).toBeNull();
         }
     });
 
@@ -74,12 +64,8 @@ describe('BottomBar', () => {
         expect(screen.getByRole('navigation', { name: /footer/i })).toBeInTheDocument();
     });
 
-    it('renders the color-mode toggle', () => {
-        expect(screen.getByRole('switch', { name: /toggle dark mode/i })).toBeInTheDocument();
-    });
-
-    it('leaves the color-mode toggle unchecked in light mode', () => {
-        expect(screen.getByRole('switch', { name: /toggle dark mode/i })).not.toBeChecked();
+    it('leaves the colour-mode switch to the top bar', () => {
+        expect(screen.queryByRole('switch')).toBeNull();
     });
 });
 
@@ -103,27 +89,5 @@ describe('BottomBar active page', () => {
         for (const name of [/home/i, /legal/i, /source code/i, /report a bug/i]) {
             expect(screen.getByRole('link', { name })).not.toHaveAttribute('aria-current');
         }
-    });
-});
-
-describe('BottomBar color mode', () => {
-    it('checks the color-mode toggle in dark mode', () => {
-        render(
-            <ThemeProvider theme={createTheme({ palette: { mode: 'dark' } })}>
-                <BottomBar version="1.2.3"/>
-            </ThemeProvider>
-        );
-        expect(screen.getByRole('switch', { name: /toggle dark mode/i })).toBeChecked();
-    });
-
-    it('toggles the color mode when the switch is clicked', () => {
-        const toggleColorMode = vi.fn();
-        render(
-            <ColorModeContext.Provider value={{ toggleColorMode }}>
-                <BottomBar version="1.2.3"/>
-            </ColorModeContext.Provider>
-        );
-        fireEvent.click(screen.getByRole('switch', { name: /toggle dark mode/i }));
-        expect(toggleColorMode).toHaveBeenCalledTimes(1);
     });
 });
