@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- The footer links the sister sites (Portfolio, Arcade, Preponderous, Dan's Plugins, Dan's Server Hosting, Kingdom: First Era and Viridian Gulf) with the current one marked, shows the version small and muted, and no longer repeats the dark-mode switch.
+
 ## [0.4.1] – 2026-12-05
 
 ### Added
