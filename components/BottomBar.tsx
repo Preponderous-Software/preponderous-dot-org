@@ -1,9 +1,9 @@
-import {AppBar, Box, Button, Link, Toolbar, Typography, useTheme} from '@mui/material';
+import {AppBar, Box, Button, Link, Toolbar, Typography} from '@mui/material';
 import {useRouter} from 'next/router';
 import NextLink from 'next/link';
-import React, {useContext} from 'react';
-import {ColorModeToggleSwitch} from './ColorModeToggleSwitch';
-import {ColorModeContext} from '../utils/ColorModeContext';
+import React from 'react';
+import {SiteFamily} from '@kingdom-community/community-site-kit';
+import {FAMILY_LABEL, SITE_FAMILY, THIS_SITE} from '../utils/siteFamily';
 import {isActiveNavLink} from '../utils/nav';
 import CodeIcon from '@mui/icons-material/Code';
 import BugReportIcon from '@mui/icons-material/BugReport';
@@ -15,8 +15,6 @@ import {
     toolbarStyle,
     bottomAppBarStyle,
     footerButtonStyle,
-    versionNumberStyle,
-    toggleSwitchBoxStyle,
     flexContainerStyle
 } from '../styles/styles';
 
@@ -52,8 +50,9 @@ const FooterButton: React.FC<{ href: string; icon: React.ReactNode; active?: boo
     return button;
 };
 
+// Small and plain: useful when reporting a problem, not something to read first.
 const VersionNumber: React.FC<{ version: string }> = ({version}) => (
-    <Typography variant="body1" color="inherit" component="div" sx={(theme) => versionNumberStyle(theme)}>
+    <Typography variant="caption" color="inherit" component="div">
         v{version}
     </Typography>
 );
@@ -77,8 +76,6 @@ interface BottomBarProps {
 }
 
 const BottomBar: React.FC<BottomBarProps> = ({version}) => {
-    const colorMode = useContext(ColorModeContext);
-    const theme = useTheme();
     const {pathname} = useRouter();
 
     return (
@@ -116,27 +113,8 @@ const BottomBar: React.FC<BottomBarProps> = ({version}) => {
                     </Box>
                 </Box>
 
-                <Box sx={toggleSwitchBoxStyle}>
-                    <ColorModeToggleSwitch
-                        checked={theme.palette.mode === 'dark'}
-                        onChange={colorMode.toggleColorMode}
-                        inputProps={{'aria-label': 'Toggle dark mode', role: 'switch'}}
-                    />
-                </Box>
             </Toolbar>
-            {/* Underlined, not on hover only: the links are the same colour
-                as the sentence around them, so nothing else tells them apart
-                (WCAG 1.4.1). */}
-            <Typography variant="caption" component="p" color="inherit" sx={{textAlign: 'center', pb: 1, px: 2, m: 0}}>
-                More by Daniel Stephenson →{' '}
-                <Link href="https://danielstephenson.dev" color="inherit" underline="always">
-                    danielstephenson.dev
-                </Link>
-                {' · '}
-                <Link href="https://danielstephenson.dev/play" color="inherit" underline="always">
-                    Play his games in your browser
-                </Link>
-            </Typography>
+            <SiteFamily sites={SITE_FAMILY} current={THIS_SITE} label={FAMILY_LABEL}/>
         </AppBar>
     );
 }
