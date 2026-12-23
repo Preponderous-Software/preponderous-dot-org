@@ -40,7 +40,7 @@
         "latestStable": "0.6.0"
     },
     "dans-plugins-community": {
-        "releases": 25,
+        "releases": 26,
         "latestStable": "0.14.0"
     },
     "acsf-usd-env": {
@@ -88,8 +88,8 @@
         "latestStable": "0.2.0"
     },
     "orrery": {
-        "releases": 13,
-        "latestStable": "0.9.0"
+        "releases": 14,
+        "latestStable": "0.9.1"
     },
     "playtester": {
         "releases": 3,
