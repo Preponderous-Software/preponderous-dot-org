@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isActiveNavLink } from '../utils/nav';
+import { isActiveNavLink } from '@kingdom-community/community-site-kit';
 
 describe('isActiveNavLink', () => {
     it('marks an internal link active when it matches the current route', () => {

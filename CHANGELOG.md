@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- The page metadata, colour-mode switch, skip link and more of the shared styles come from community-site-kit instead of local copies. Nothing changes on the page. (#104)
+
 ## [0.5.0] – 2026-12-22
 
 ### Changed

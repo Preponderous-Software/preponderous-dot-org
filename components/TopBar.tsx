@@ -6,7 +6,7 @@ import NextLink from 'next/link';
 import React, {useContext, useState} from 'react';
 import {ColorModeToggleSwitch} from './ColorModeToggleSwitch';
 import {ColorModeContext} from '../utils/ColorModeContext';
-import {isActiveNavLink} from '../utils/nav';
+import {isActiveNavLink} from '@kingdom-community/community-site-kit';
 
 import {
     appBarStyle,

@@ -1,11 +1,27 @@
 import {Theme} from '@mui/material/styles';
+import {styles as kitStyles} from '@kingdom-community/community-site-kit';
 
 /**
- * Media query matching a visitor who has asked their operating system to
- * reduce motion. Exported so the tests can assert the styles below honour it
- * without restating the query string.
+ * Helpers that are the same in community-site-kit, taken from there rather than
+ * kept as a second copy (#104) and re-exported so call sites keep importing from
+ * this file. The rest have drifted from the kit's, or are this site's alone.
+ *
+ * `withoutHoverMotion` keeps a hover's colour but drops its movement for a visitor
+ * who prefers reduced motion. Spread it LAST: it only wins while it comes later
+ * in the generated stylesheet.
  */
-export const REDUCED_MOTION_QUERY = '@media (prefers-reduced-motion: reduce)';
+export const {
+    REDUCED_MOTION_QUERY,
+    appBarStyle,
+    flexContainerStyle,
+    footerButtonStyle,
+    navButtonStyle,
+    pageStyle,
+    sectionHeaderStyle,
+    toggleSwitchBoxStyle,
+} = kitStyles;
+
+const {withoutHoverMotion} = kitStyles;
 
 /**
  * Media query matching a touch screen: a pointer too coarse to aim at small
@@ -20,26 +36,6 @@ export const COARSE_POINTER_QUERY = '@media (pointer: coarse)';
 export const TOUCH_TARGET = 44;
 
 /**
- * Cancels a hover effect's movement for reduced-motion visitors, leaving the
- * colour and shadow feedback of that same hover intact — those are feedback
- * rather than motion, and dropping them would cost the affordance without
- * benefiting anyone.
- *
- * The global rule in styles/globals.css collapses transition durations, but a
- * zero-duration transform still teleports the element to its lifted position;
- * the transform itself has to be undone here. Spread this **last** into a
- * style object: Emotion serializes keys in insertion order, and the nested
- * `&:hover` below carries the same specificity as the one it overrides, so it
- * only wins while it comes later in the generated stylesheet.
- */
-const withoutHoverMotion = {
-    [REDUCED_MOTION_QUERY]: {
-        transition: 'none',
-        '&:hover': {transform: 'none'},
-    },
-};
-
-/**
  * Standard animation transition for interactive elements.
  */
 const commonTransition = {
@@ -51,28 +47,6 @@ const commonTransition = {
  */
 const commonHoverBg = (theme: Theme) => ({
     backgroundColor: theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.05)',
-});
-
-/**
- * Top app bar surface (kept in sync with the MuiAppBar theme override in _app.tsx).
- */
-export const appBarStyle = (theme: Theme) => ({
-    backgroundImage: 'none',
-    backgroundColor: theme.palette.mode === 'dark' ? '#161b22' : theme.palette.primary.main,
-});
-
-/**
- * Navigation button with a hover lift and background effect.
- */
-export const navButtonStyle = (theme: Theme) => ({
-    color: 'inherit',
-    marginX: theme.spacing(0.5),
-    ...commonTransition,
-    '&:hover': {
-        transform: 'translateY(-2px)',
-        ...commonHoverBg(theme),
-    },
-    ...withoutHoverMotion,
 });
 
 /**
@@ -106,16 +80,6 @@ export const toolbarStyle = (theme: Theme, options?: { justifyContent?: string; 
     flexWrap: options?.flexWrap || 'wrap',
     '@media (max-width: 359.95px)': {paddingLeft: theme.spacing(1.5), paddingRight: theme.spacing(1)},
 });
-
-/**
- * Toggle switch container with a hover scale effect.
- */
-export const toggleSwitchBoxStyle = {
-    flexGrow: 0,
-    ...commonTransition,
-    '&:hover': {transform: 'scale(1.1)'},
-    ...withoutHoverMotion,
-};
 
 /**
  * The phone navigation drawer, in the app bar's colours.
@@ -154,14 +118,6 @@ export const bottomAppBarStyle = (theme: Theme) => ({
 });
 
 /**
- * Footer button extending the nav button styles.
- */
-export const footerButtonStyle = (theme: Theme) => ({
-    ...navButtonStyle(theme),
-    marginX: theme.spacing(1),
-});
-
-/**
  * Version number display with a monospace font and hover effect.
  */
 export const versionNumberStyle = (theme: Theme) => ({
@@ -178,49 +134,6 @@ export const versionNumberStyle = (theme: Theme) => ({
         transform: 'scale(1.05)',
     },
     ...withoutHoverMotion,
-});
-
-/**
- * Flexible container with customizable alignment and spacing.
- */
-export const flexContainerStyle = (theme: Theme, options?: {
-    gap?: number;
-    alignItems?: string;
-    flexWrap?: string;
-}) => ({
-    display: 'flex',
-    alignItems: options?.alignItems || 'center',
-    gap: theme.spacing(options?.gap || 2),
-    flexWrap: options?.flexWrap || 'wrap',
-});
-
-/**
- * Main page layout: a clean themed background that fills the viewport.
- */
-export const pageStyle = (theme: Theme) => ({
-    display: 'flex',
-    flexDirection: 'column',
-    minHeight: '100vh',
-    backgroundColor: theme.palette.background.default,
-});
-
-/**
- * Section heading: text in the standard colour with a short primary accent bar.
- */
-export const sectionHeaderStyle = (theme: Theme) => ({
-    fontWeight: 700,
-    letterSpacing: '-0.01em',
-    display: 'inline-block',
-    marginBottom: theme.spacing(3),
-    '&::after': {
-        content: '""',
-        display: 'block',
-        width: '44px',
-        height: '3px',
-        marginTop: theme.spacing(1),
-        borderRadius: '2px',
-        backgroundColor: theme.palette.primary.main,
-    },
 });
 
 /**
