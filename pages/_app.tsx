@@ -12,6 +12,7 @@ import {
 } from '../utils/colorMode';
 import {BODY_FONT_STACK, HEADING_FONT_STACK} from '../utils/fonts';
 import {COARSE_POINTER_QUERY, TOUCH_TARGET} from '../styles/styles';
+import {SiteFootfall} from '../components/SiteFootfall';
 import '../styles/globals.css';
 
 function MyApp({Component, pageProps}: AppProps) {
@@ -170,6 +171,7 @@ function MyApp({Component, pageProps}: AppProps) {
                     to the page's <main id="main"> content (WCAG 2.4.1). */}
                 <SkipLink/>
                 <Component {...pageProps} />
+                <SiteFootfall privacyHref="/legal#visit-statistics"/>
             </ThemeProvider>
         </ColorModeContext.Provider>
     )

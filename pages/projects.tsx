@@ -12,6 +12,7 @@ import {
     sectionDividerStyle,
     projectsBoxStyle,
 } from '../styles/styles'
+import {recordAction} from '../footfall/client';
 
 interface ProjectData {
     projects: Project[];
@@ -69,6 +70,7 @@ const ProjectsPage: NextPage = () => {
                             component="a"
                             href={`#${categoryHeadingId(category)}`}
                             clickable
+                            onClick={() => recordAction('jump-to-category')}
                             variant="outlined"
                             label={`${category} (${projects.length})`}
                         />

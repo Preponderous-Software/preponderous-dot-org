@@ -113,3 +113,8 @@ adding a page, add it to `public/sitemap.xml` in the same change.
 ## next.config.js
 
 Additional Next.js configuration lives in `next.config.js` in the project root. Refer to the [Next.js documentation](https://nextjs.org/docs/api-reference/next.config.js/introduction) for all available options.
+
+## Visit records (footfall)
+
+`FOOTFALL_DIR` (server, read at run time): the folder visit records are written to. Unset, nothing is recorded and
+no question is asked. See the README.

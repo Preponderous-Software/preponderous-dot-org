@@ -13,6 +13,7 @@ import {
     formatCopyright,
 } from '../utils/copyright';
 import {pageStyle, sectionHeaderStyle, sectionDividerStyle} from '../styles/styles';
+import {SitePrivacyChoices} from '../components/SiteFootfall';
 
 // pull the displayed version from package.json so the footer stays in sync
 const version = require('../package.json').version;
@@ -119,26 +120,33 @@ const LegalPage: NextPage = () => (
 
             <LegalSection title="Privacy">
                 <Paragraph>
-                    This website has no accounts, no advertising, and no tracking scripts. It does
-                    not collect personal information and sets no cookies.
+                    This website has no accounts, no advertising and no third-party trackers, and sets no
+                    cookies. It keeps its own statistics about how it is used, described under{' '}
+                    <Link href="#visit-statistics">Visit statistics</Link>.
                 </Paragraph>
                 <Paragraph>
                     When usage reporting is switched on, the server counts page views: for each page
-                    it serves, it records the page&apos;s path, the site&apos;s version and a random
+                    it serves, that count records the page&apos;s path, the site&apos;s version and a random
                     ID for the server itself (the same for every visitor, so it says nothing about
                     you), and nothing else — no IP address, browser details, cookies, referrer, query
                     string, or identity. The count is sent from the server to{' '}
                     <Link href={TRACE_URL} target="_blank" rel="noopener noreferrer">trace</Link>;
-                    no script runs in your browser for it, and crawlers are not counted.{' '}
+                    no script in the browser is needed for it, and crawlers are not counted.{' '}
                     <Link href={USAGE_REPORTING_DETAILS_URL} target="_blank" rel="noopener noreferrer">
                         What is and is not sent
                     </Link>.
                 </Paragraph>
                 <Paragraph>
-                    The only data stored on your device is your light/dark mode preference, saved in
-                    your browser&apos;s local storage under the
-                    key <code>{COLOR_MODE_STORAGE_KEY}</code>. It never leaves your browser, and
-                    clearing your browser&apos;s site data removes it.
+                    Two named actions are counted there too, when visit statistics are kept: filtering
+                    the projects and jumping to a category. For each, trace receives the action&apos;s
+                    name, the page, the site&apos;s version and the same server ID. Neither is sent for
+                    a browser with Do Not Track or Global Privacy Control turned on.
+                </Paragraph>
+                <Paragraph>
+                    Your browser stores your light/dark mode preference in local storage under the
+                    key <code>{COLOR_MODE_STORAGE_KEY}</code>. If the question about recognising a
+                    returning visitor is answered, the answer is stored there too and, after a yes, a
+                    random ID. Clearing your browser&apos;s site data removes them.
                 </Paragraph>
                 <Paragraph>
                     The site&apos;s fonts (Inter and Space Grotesk) are served from this site itself,
@@ -147,6 +155,42 @@ const LegalPage: NextPage = () => (
                 <Paragraph>
                     Following a link away from this site — for example to GitHub — hands you over to
                     that service&apos;s own privacy policy.
+                </Paragraph>
+                <Box id="visit-statistics" sx={{scrollMarginTop: '80px'}}/>
+                <Typography variant="h6" component="h3" gutterBottom>What is recorded</Typography>
+                <Paragraph>
+                    {"The pages opened and the moves between them, the host name of the site that linked here (never the full address), how long a page was on screen and how far it was scrolled (both as ranges), and whether the device is a phone, tablet or desktop."}
+                </Paragraph>
+                <Paragraph>
+                    {"Links followed to other sites (host name only), files downloaded, and a few named actions, such as filtering the projects."}
+                </Paragraph>
+                <Paragraph>
+                    {"Problems: a page that was not found, a script error (its type, file and line, never its message) and a slow load. For a page that was not found, only the section of the site and the page that linked there are recorded, not the address typed."}
+                </Paragraph>
+                <Typography variant="h6" component="h3" gutterBottom>Telling visits apart</Typography>
+                <Paragraph>
+                    {"To group one browser’s pages over a day, the server makes codes from the IP address and browser details, to tell visits apart and to limit floods. The codes are held in memory only, are thrown away at midnight UTC and are never written down; what is recorded is a random number. The address and browser details are not stored in these statistics."}
+                </Paragraph>
+                <Typography variant="h6" component="h3" gutterBottom>Recognising a returning visitor</Typography>
+                <Paragraph>
+                    {"A lasting ID is used only if Yes is pressed when the site asks. It is random, is kept in this browser for up to 12 months from that yes, and is sent with the statistics. Saying No is just as easy, and is remembered. Changing a Yes to No stops the ID being used at once, and deletes it from this browser as soon as the site has confirmed the request to forget it. It is removed from the reports and from the private copy within about a day. The server’s own daily files keep it until they are deleted, after at most 60 days."}
+                </Paragraph>
+                <SitePrivacyChoices/>
+                <Typography variant="h6" component="h3" gutterBottom>Do Not Track</Typography>
+                <Paragraph>
+                    {"With Do Not Track or Global Privacy Control turned on, nothing is sent for these statistics, except a request to forget an earlier yes, and no question is asked."}
+                </Paragraph>
+                <Typography variant="h6" component="h3" gutterBottom>Never in these statistics</Typography>
+                <Paragraph>
+                    {"IP addresses, browser identification strings, usernames, account IDs, email addresses, query strings, anything typed into the site and error messages are not kept in these statistics."}
+                </Paragraph>
+                <Typography variant="h6" component="h3" gutterBottom>Where it is kept, and for how long</Typography>
+                <Paragraph>
+                    {"Records are held on the site’s own server for 60 days. A private copy is kept off that server for 12 months. Totals, which hold no visit or browser number, are kept for good."}
+                </Paragraph>
+                <Typography variant="h6" component="h3" gutterBottom>The web server’s own log</Typography>
+                <Paragraph>
+                    {"The web server in front of this site also keeps a technical log of requests: the time, the page or file asked for, and the answer. It holds no visitor addresses and no browser details. It is separate from these statistics and is used to run and protect the server."}
                 </Paragraph>
             </LegalSection>
 
