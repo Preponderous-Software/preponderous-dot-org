@@ -83,12 +83,13 @@ const AboutPage: NextPage = () => (
                     </ListItem>
                     <ListItem disableGutters sx={{display: 'block'}}>
                         <Typography variant="subtitle1" component="h3" sx={{fontWeight: 600}}>
-                            No Accounts, No Tracking
+                            No Accounts, No Advertising
                         </Typography>
                         <Paragraph>
-                            This website has no accounts, no advertising, and no tracking
-                            scripts. When usage reporting is on, the server counts the pages it
-                            serves, with nothing about who asked for them. See the Privacy section
+                            This website has no accounts, no advertising, and no third-party
+                            trackers. It keeps its own visit statistics, without cookies. When
+                            usage reporting is on, the server counts the pages it serves,
+                            with nothing about who asked for them. See the Privacy section
                             of the <InternalLink href="/legal">Legal</InternalLink> page for
                             details.
                         </Paragraph>

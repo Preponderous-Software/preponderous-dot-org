@@ -13,6 +13,7 @@ import {useProjectUsage} from '../utils/useProjectUsage'
 import {useNow} from '../utils/useNow'
 import {pageStyle, sectionDividerStyle} from '../styles/styles'
 import {homeStructuredData, serializeJsonLd} from '../utils/structuredData'
+import {recordAction} from '../footfall/client';
 
 interface ProjectData {
     projects: Project[];
@@ -42,6 +43,13 @@ const FILTER_BAR_FACETS = [
 // danielstephenson.dev above it.
 const ProjectsSection: React.FC = () => {
     const [query, setQuery] = React.useState<CatalogueQuery>({})
+    // Counted once per visit to the page, not once per keystroke.
+    const filtered = React.useRef(false)
+    const onQueryChange = (next: CatalogueQuery) => {
+        if (!filtered.current) recordAction('filter-projects')
+        filtered.current = true
+        setQuery(next)
+    }
     const [sortKey, setSortKey] = React.useState(projectSortOptions[0].key)
     const sort = projectSortOptions.find((option) => option.key === sortKey) ?? projectSortOptions[0]
     const all = projectData.projects
@@ -62,7 +70,7 @@ const ProjectsSection: React.FC = () => {
                     noun="projects"
                     facets={FILTER_BAR_FACETS}
                     query={query}
-                    onQueryChange={setQuery}
+                    onQueryChange={onQueryChange}
                     sortOptions={projectSortOptions}
                     sortKey={sortKey}
                     onSortChange={setSortKey}

@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+
+- The site keeps its own visit statistics (footfall): no cookies, no third party, and a lasting browser ID only after a yes. The privacy text says what is and is not recorded.
+
 ### Changed
 
 - The page metadata, colour-mode switch, skip link and more of the shared styles come from community-site-kit instead of local copies. Nothing changes on the page. (#104)
