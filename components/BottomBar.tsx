@@ -4,7 +4,7 @@ import NextLink from 'next/link';
 import React from 'react';
 import {SiteFamily} from '@kingdom-community/community-site-kit';
 import {FAMILY_LABEL, SITE_FAMILY, THIS_SITE} from '../utils/siteFamily';
-import {isActiveNavLink} from '../utils/nav';
+import {isActiveNavLink} from '@kingdom-community/community-site-kit';
 import CodeIcon from '@mui/icons-material/Code';
 import BugReportIcon from '@mui/icons-material/BugReport';
 import GavelIcon from '@mui/icons-material/Gavel';

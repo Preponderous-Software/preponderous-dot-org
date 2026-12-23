@@ -1,4 +1,4 @@
-import Head from 'next/head';
+import {createSeo} from '@kingdom-community/community-site-kit';
 import React from 'react';
 
 // Shared per-page document metadata: title, description, canonical URL, and
@@ -23,7 +23,6 @@ export const OG_IMAGE_ALT =
     'A star lighting its planets on traced orbits under a field of stars, rendered in 3D with Strata. ' +
     'Over it: the name Preponderous Software, the tagline “Free, source-available games and assets”, and ' +
     'the address preponderous.org.';
-const OG_IMAGE_URL = `${SITE_URL}${OG_IMAGE_PATH}`;
 
 interface SeoProps {
     // Page-specific title; the site name is appended automatically. Omit on the
@@ -43,36 +42,27 @@ interface SeoProps {
     jsonLd?: string;
 }
 
-const Seo: React.FC<SeoProps> = ({title, description, path, noindex, jsonLd}) => {
-    const fullTitle = title ? `${title} — ${SITE_NAME}` : SITE_NAME;
-    const desc = description ?? DEFAULT_DESCRIPTION;
-    const url = path ? `${SITE_URL}${path}` : undefined;
-    return (
-        <Head>
-            <title>{fullTitle}</title>
-            <meta name="description" content={desc}/>
-            {noindex && <meta name="robots" content="noindex"/>}
-            {url && <link rel="canonical" href={url}/>}
-            <meta property="og:title" content={fullTitle}/>
-            <meta property="og:description" content={desc}/>
-            <meta property="og:type" content="website"/>
-            <meta property="og:site_name" content={SITE_NAME}/>
-            {url && <meta property="og:url" content={url}/>}
-            <meta property="og:image" content={OG_IMAGE_URL}/>
-            <meta property="og:image:type" content="image/png"/>
-            <meta property="og:image:width" content={String(OG_IMAGE_WIDTH)}/>
-            <meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)}/>
-            <meta property="og:image:alt" content={OG_IMAGE_ALT}/>
-            <meta name="twitter:card" content="summary_large_image"/>
-            <meta name="twitter:title" content={fullTitle}/>
-            <meta name="twitter:description" content={desc}/>
-            <meta name="twitter:image" content={OG_IMAGE_URL}/>
-            <meta name="twitter:image:alt" content={OG_IMAGE_ALT}/>
-            {jsonLd && (
-                <script type="application/ld+json" dangerouslySetInnerHTML={{__html: jsonLd}}/>
-            )}
-        </Head>
-    );
-};
+// community-site-kit's metadata tags (#104), with this site's name and card.
+const KitSeo = createSeo({
+    siteName: SITE_NAME,
+    description: DEFAULT_DESCRIPTION,
+    baseUrl: SITE_URL,
+    socialImage: OG_IMAGE_PATH,
+    socialImageWidth: OG_IMAGE_WIDTH,
+    socialImageHeight: OG_IMAGE_HEIGHT,
+    socialImageAlt: OG_IMAGE_ALT,
+});
+
+// A page that gives no path (the error pages) gets no canonical address; the kit
+// would otherwise use the current one.
+const Seo: React.FC<SeoProps> = ({title, description, path, noindex, jsonLd}) => (
+    <KitSeo title={title} description={description} path={path ?? null}>
+        {noindex && <meta name="robots" content="noindex"/>}
+        <meta property="og:image:type" content="image/png"/>
+        {jsonLd && (
+            <script type="application/ld+json" dangerouslySetInnerHTML={{__html: jsonLd}}/>
+        )}
+    </KitSeo>
+);
 
 export default Seo;
