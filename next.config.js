@@ -12,6 +12,30 @@ const STABLE_PUBLIC_PATHS = [
   '/og-image.png',
 ]
 
+// What a page of this site may load. REPORT ONLY: a browser blocks nothing and only
+// notes in its console what the policy would have stopped. No report address is
+// set, so nothing about a visitor is sent anywhere. The other security headers are
+// set by the server in front of the site. Styles are inline because MUI writes them so.
+// Scripts: the hash is the one inline script, utils/colorMode.ts COLOR_MODE_BOOTSTRAP_SCRIPT (a test holds them equal).
+const CONTENT_POLICY = [
+  "default-src 'self'",
+  "script-src 'self' 'sha256-3X71U+iGXTpP/tDJ9rKM5Sjr755ZUOsCrNKWffKu22I='",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
+  "img-src 'self' data:",
+  "media-src 'self'",
+  "connect-src 'self'",
+  "frame-src 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ')
+
+const contentPolicyHeaders = {
+  source: '/:path*',
+  headers: [{ key: 'Content-Security-Policy-Report-Only', value: CONTENT_POLICY }],
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -38,6 +62,8 @@ const nextConfig = {
   // poster. (/_next/static/ is content-hashed and already immutable.)
   async headers() {
     return [
+      // `next dev` runs its own code with eval, which the policy rightly dislikes.
+      ...(process.env.NODE_ENV === 'development' ? [] : [contentPolicyHeaders]),
       // The font files carry their upstream version in the name
       // (styles/globals.css), so a changed font is a new URL: safe to cache
       // for a year without revalidating.
