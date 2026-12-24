@@ -1,6 +1,6 @@
 {
   "name": "preponderous-website",
-  "version": "0.6.1",
+  "version": "0.6.2-SNAPSHOT",
   "private": true,
   "engines": {
     "node": ">=18.17"
