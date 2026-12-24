@@ -20,7 +20,7 @@
         "latestStable": null
     },
     "microbiome": {
-        "releases": 7,
+        "releases": 8,
         "latestStable": null
     },
     "ophidian": {
@@ -32,7 +32,7 @@
         "latestStable": null
     },
     "roam": {
-        "releases": 19,
+        "releases": 20,
         "latestStable": null
     },
     "viron": {
@@ -40,7 +40,7 @@
         "latestStable": "0.6.0"
     },
     "dans-plugins-community": {
-        "releases": 26,
+        "releases": 27,
         "latestStable": "0.14.0"
     },
     "acsf-usd-env": {
@@ -108,7 +108,7 @@
         "latestStable": null
     },
     "steading": {
-        "releases": 7,
+        "releases": 8,
         "latestStable": null
     },
     "strata": {
@@ -164,7 +164,7 @@
         "latestStable": null
     },
     "roam-website": {
-        "releases": 12,
+        "releases": 13,
         "latestStable": null
     },
     "tangle": {
